@@ -17,7 +17,7 @@ export async function makeMognoDataBase() {
 
     const usersCollection = mongoConnection.collection(COLLECTION_NAME);
 
-    await usersCollection.createIndex({ title: 1 }, { unique: true });
+    await usersCollection.createIndex({ username: 1 }, { unique: true });
 
     console.log("Database initialized successfully :)");
   } catch (error) {
@@ -30,9 +30,9 @@ export async function makeMognoConnection() {
   if (!mongoConnection) {
     if (!mongoClient) {
       mongoClient = new MongoClient(MONGO_URL);
-      await mongoClient.connect()
+      await mongoClient.connect();
     }
-    mongoConnection = mongoClient.db(DB_NAME)
+    mongoConnection = mongoClient.db(DB_NAME);
   }
-  return mongoConnection
+  return mongoConnection;
 }
