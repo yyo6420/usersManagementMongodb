@@ -1,7 +1,8 @@
 import express from "express";
 import morgan from "morgan";
+import dotenv from "dotenv";
 import users from "./routes/usersRoutes.js";
-import { makeMognoDataBase, makeMognoConnection } from "./utils/mongodb.js";
+import { makeMongoDataBase, makeMongoConnection } from "./utils/mongodb.js";
 
 const app = express();
 const PORT = process.env.PORT || 8004;
@@ -9,7 +10,7 @@ const PORT = process.env.PORT || 8004;
 app.use(express.json());
 
 app.use(async (request, response, next) => {
-  request.mongoConnection = await makeMognoConnection();
+  request.mongoConnection = await makeMongoConnection();
   next();
 });
 
@@ -25,6 +26,6 @@ app.get("/", async (req, res) => {
 app.use("/api", users);
 
 app.listen(PORT, async () => {
-  await makeMognoDataBase();
+  await makeMongoDataBase();
   console.log(`Server is running on port ${PORT}...`);
 });

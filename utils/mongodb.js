@@ -1,19 +1,26 @@
 import { MongoClient } from "mongodb";
 
-const MONGO_URL =
-  process.env.MONGO_URL ||
-  "mongodb://admin:password123@localhost:27018/users?authSource=admin";
+const MONGO_URL = process.env.MONGO_URL;
 const DB_NAME = "users";
 const COLLECTION_NAME = "details";
 
 let mongoClient = null;
 let mongoConnection = null;
 
-export async function makeMognoDataBase() {
+export async function makeMongoDataBase() {
   try {
-    mongoClient = new MongoClient(MONGO_URL);
-    await mongoClient.connect();
-    mongoConnection = mongoClient.db(DB_NAME);
+    if (!MONGO_URL) {
+      throw new Error("MONGO_URL is not defined");
+    }
+
+    if (!mongoClient) {
+      mongoClient = new MongoClient(MONGO_URL);
+      await mongoClient.connect();
+    }
+
+    if (!mongoConnection) {
+      mongoConnection = mongoClient.db(DB_NAME);
+    }
 
     const usersCollection = mongoConnection.collection(COLLECTION_NAME);
 
@@ -26,13 +33,19 @@ export async function makeMognoDataBase() {
   }
 }
 
-export async function makeMognoConnection() {
+export async function makeMongoConnection() {
+  if (!MONGO_URL) {
+    throw new Error("MONGO_URL is not defined");
+  }
+
+  if (!mongoClient) {
+    mongoClient = new MongoClient(MONGO_URL);
+    await mongoClient.connect();
+  }
+
   if (!mongoConnection) {
-    if (!mongoClient) {
-      mongoClient = new MongoClient(MONGO_URL);
-      await mongoClient.connect();
-    }
     mongoConnection = mongoClient.db(DB_NAME);
   }
+
   return mongoConnection;
 }
