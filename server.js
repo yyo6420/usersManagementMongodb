@@ -4,8 +4,9 @@ import dotenv from "dotenv";
 import users from "./routes/usersRoutes.js";
 import { makeMongoDataBase, makeMongoConnection } from "./utils/mongodb.js";
 
+dotenv.config();
 const app = express();
-const PORT = process.env.PORT || 8004;
+const PORT = process.env.PORT;
 
 app.use(express.json());
 

@@ -19,7 +19,7 @@ export const encryptMasage = async (request, response) => {
       newMasage.encrypted_text === ""
     ) {
       response.status(400).json({
-        massage: "error",
+        message: "error",
         data: "You must type an username, pasword, cipher_type and encrypted_text",
       });
     }
@@ -34,6 +34,6 @@ export const encryptMasage = async (request, response) => {
     }
   } catch (error) {
     console.error(error);
-    response.status(500).json({ massage: "error" + error.message, data: null });
+    response.status(500).json({ message: "error" + error.message, data: null });
   }
 };

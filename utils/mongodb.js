@@ -1,4 +1,7 @@
 import { MongoClient } from "mongodb";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const MONGO_URL = process.env.MONGO_URL;
 const DB_NAME = "users";

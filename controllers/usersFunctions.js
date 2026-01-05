@@ -9,26 +9,33 @@ export const createUser = async (request, response) => {
     };
 
     if (newUser.username === "" || newUser.password === "") {
-      response.status(400).json({
-        massage: "erorr",
+      return response.status(400).json({
+        message: "error",
         data: "you must type a username and password",
       });
     }
 
     const insertion = await usersCollection.insertOne(newUser);
 
-    const user = await usersCollection.findOne({ _id: insertion.insertId });
+    const user = await usersCollection.findOne({ _id: insertion.insertedId });
 
-    response.status(201).json({ massage: "success", data: user });
+    response
+      .status(201)
+      .json({
+        message: "success",
+        data: { id: user["_id"], username: user["username"] },
+      });
   } catch (error) {
     console.error(error);
     if (error.code === 11000) {
       return response.status(409).json({
-        msg: "error",
+        message: "error",
         data: null,
-        message: "A todo with this title already exists",
+        message: "A user with this username already exists",
       });
     }
-    response.status(500).json({ msg: "error: " + err.message, data: null });
+    response
+      .status(500)
+      .json({ message: "error: " + error.message, data: null });
   }
 };
